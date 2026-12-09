@@ -1,0 +1,41 @@
+Rotate Array
+
+Brute Force 
+
+if(k>nums.length){
+            k = k % nums.length;
+}
+for (int i = 0; i < k; i++) {
+            int last = nums[nums.length - 1];
+            for (int j = nums.length - 1; j > 0; j--) {
+                nums[j] = nums[j - 1];
+            }
+            nums[0] = last;
+ }
+
+
+
+Optimized Approach
+
+class Solution {
+    public void rotate(int[] nums, int k) {
+      
+      if(k > nums.length){
+        k = k % nums.length;
+      }
+      rotating(nums , 0 , nums.length-1);
+      rotating(nums , 0 , k-1);
+      rotating(nums , k , nums.length-1);
+
+    }
+
+    static void rotating(int[] nums , int st , int end){
+        while(st<end){
+            int temp = nums[st];
+            nums[st] = nums[end];
+            nums[end] = temp;
+            st++;
+            end--;
+        }
+    }
+}
