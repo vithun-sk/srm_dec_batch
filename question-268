@@ -1,0 +1,58 @@
+Missing Number
+
+
+Brute Force
+        
+1) Using sort
+
+
+        Arrays.sort(nums);
+
+        for(int i = 0 ; i < nums.length ; i++){
+            if(nums[i] != i){
+                return i;
+            }
+        }
+
+        return nums.length;
+
+
+2) Using Nested Loop
+
+        boolean missNum = false;
+
+        for(int i = 0 ; i < nums.length ; i++){
+            for(int j = 0 ; j < nums.length ; j++){
+                if(i==nums[j]){
+                    missNum = false;
+                    break;
+                }
+                missNum = true;
+            }
+
+            if(missNum){
+                return i;
+            }
+        }
+
+        return nums.length;
+
+
+
+Optimized Approach
+
+        int n = nums.length;
+        int sum = n * (n+1)/2;
+        for(int i = 0 ; i < nums.length ; i++){
+            sum -= nums[i];
+        }
+
+        return sum;
+
+
+
+
+Adding all the elements for (0 to n) 
+
+and then subracte the element that present in the array
+and return the final sum value
