@@ -1,5 +1,8 @@
 Sort Colors 
 
+Brute Force / Optimized
+(1)
+
 class Solution {
     public void sortColors(int[] nums) {
 
@@ -38,3 +41,8 @@ class Solution {
         }
     }
 }
+
+
+(2)
+
+
