@@ -1,0 +1,55 @@
+Valid Palindrome
+
+Brute Force
+
+        s = s.toLowerCase();
+        String t = "";
+
+        for(int i = 0 ; i < s.length() ; i++){
+            char ch = s.charAt(i);
+            if(Character.isLetterOrDigit(ch)){
+                t += ch;
+            }
+        }
+
+        int st = 0;
+        int end = t.length() - 1;
+
+        while(st<end){
+            if(t.charAt(st) != t.charAt(end)){
+                return false;
+            }
+            st++;
+            end--;
+        }
+
+        return true;
+
+
+
+
+Optimized Approach
+
+
+       s= s.toLowerCase();
+        int st = 0 ; 
+        int end = s.length() - 1;
+
+        while(st < end){
+            char ch1 = s.charAt(st);
+            char ch2= s.charAt(end);
+            if(!Character.isLetterOrDigit(ch1)){
+                st++;
+            }
+            else if (!Character.isLetterOrDigit(ch2)){
+                end--;
+            }else{
+                if(ch1 != ch2){
+                    return false;
+                }
+                st++;
+                end--;
+            }
+        }
+        return true;
+
