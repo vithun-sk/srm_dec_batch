@@ -1,0 +1,46 @@
+Best Time to Buy and Sell a Stock
+
+
+
+
+Brute Force
+
+        int maxPro = 0;
+        int ans = 0;
+
+        for(int i = 0 ; i < prices.length ; i++){
+            for(int j = i+1 ; j < prices.length ; j++){
+                int diff = prices[j] - prices[i];
+                if(diff>maxPro){
+                    maxPro = diff;
+                }
+            }
+
+            if(maxPro>ans){
+                ans = maxPro;
+            }
+        }
+
+        return ans;
+
+
+
+
+Optimized Approach
+
+
+        int maxProfit = 0;
+        int buy = prices[0];
+
+        for(int i = 1 ; i < prices.length ; i++){
+            if(prices[i]<buy){
+                buy=prices[i];
+            }
+
+            int currProfit = prices[i] - buy;
+
+            if(currProfit > maxProfit){
+                maxProfit = currProfit;
+            }
+        }
+        return maxProfit;
