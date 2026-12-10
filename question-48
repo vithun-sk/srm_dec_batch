@@ -1,0 +1,33 @@
+Rotate Image 
+
+Optimal approach 
+
+//Transpose the matrix first and then in reverse all the rows
+
+// while transpose we will use (i+1) in inner loop because the same value will change again and again (01 will change and again for 10 it will change 
+so the original array will be same only it wont change anything
+
+class Solution {
+    public void rotate(int[][] matrix) { // here nxn matrix so both row and col will have same value 
+        for(int i = 0 ; i < matrix.length ; i++){ //row
+            for(int j = i+1 ; j < matrix.length ; j++){ // col
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[j][i];
+                matrix[j][i] = temp;
+            }
+        }
+
+        for(int i = 0 ; i < matrix.length ;i++){
+            int left = 0 ;
+            int right = matrix.length-1;
+
+            while(left<right){
+                int temp = matrix[i][left];
+                matrix[i][left] = matrix[i][right];
+                matrix[i][right] = temp;
+                left++;
+                right--;
+            }
+        }
+    }
+}
