@@ -1,0 +1,52 @@
+Median  of two Sorted Arrays
+
+Brute Force
+
+
+        int n1 = nums1.length;
+        int n2 = nums2.length;
+        int[] merge = new int[ n1+ n2];
+        int i = 0;
+        int j = 0;
+        int ind = 0;
+
+        while(i<n1 && j<n2){
+            if(nums1[i]<nums2[j]){
+              merge[ind] = nums1[i];
+              i++;
+            }else{
+              merge[ind] = nums2[j];
+              j++;
+            }
+            ind++;
+        }
+        while(i<n1){
+            merge[ind] = nums1[i];
+            i++;
+            ind++;
+        }
+        while(j<n2){
+            merge[ind] = nums2[j];
+            j++;
+            ind++;
+        }
+       
+
+        double ans = 0.00000;
+
+        if((n1+n2) % 2 ==0 ){
+            int mid = (0+merge.length)/2;
+            int cal = merge[mid] + merge[mid-1];
+
+            ans = (double)cal/2;
+        }else{
+            int mid = (0+merge.length)/2;
+            ans = (double)merge[mid];
+        }
+
+        return ans;
+
+
+Optimized Approach
+
+
