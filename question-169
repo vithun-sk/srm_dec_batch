@@ -1,0 +1,64 @@
+Majority Element
+
+Brute Force
+
+      int cond = nums.length / 2; 
+      for(int i = 0 ; i < nums.length ;i++){
+        int count = 0;
+        for(int j = 0 ; j < nums.length ; j++){
+            if(nums[i]==nums[j]){
+                count++;
+            }
+
+            if(count>cond){
+                return nums[i];
+            }
+        }
+      }
+
+      return -1;
+
+
+Better Approach -> HashMap and Sorting
+
+1) Using HashMap
+
+        HashMap<Integer , Integer> mp = new HashMap<>();
+        int cond = nums.length / 2;
+
+        for(int i = 0 ; i < nums.length ; i++){
+            mp.put(nums[i] , mp.getOrDefault(nums[i] , 0) + 1);
+             if(mp.get(nums[i])>cond){
+                return nums[i];
+            }
+        }
+
+
+        return -1;
+
+
+2) Using Sorting
+
+           Arrays.sort(nums);
+           return nums[nums.length/2];
+
+
+
+Optimal Approach(Moore Booyer Voting Algorithm)
+
+    int count = 0 ;
+    int currNum = 0;
+
+    for(int i = 0 ; i < nums.length ; i++){
+        if(count == 0){
+            currNum = nums[i];
+        }
+
+        if(nums[i] == currNum){
+            count++;
+        }else{
+            count--;
+        }
+    }
+
+    return currNum;
