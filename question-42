@@ -1,0 +1,61 @@
+Trapping Rain Water
+
+class Solution {
+    public int trap(int[] height) {
+        int n = height.length;
+        int[] prefix = new int[n];
+        // find the largest element before the element
+        prefix[0] = height[0];
+        for(int i = 1 ; i < n; i++){
+            prefix[i] = Math.max(height[i] , prefix[i-1]);
+        }
+
+        // find the largest element next to it 
+        int[] suffix = new int[n];
+
+        suffix[n-1] = height[n-1];
+        for(int i = n - 2 ; i >= 0 ; i--){
+            suffix[i] = Math.max(height[i] , suffix[i+1]);
+        }
+
+
+        //find the minimum from both suffix and prefix 
+        int[] min = new int[n];
+
+        for(int i = 0 ; i < n ; i++){
+            min[i] = Math.min(prefix[i] ,  suffix[i]);
+        }
+
+
+
+        // subracte the min with original (given array) and add it to the sum
+        int sum = 0;
+
+        for(int i = 0 ; i < n ; i++){
+            sum += (min[i] - height[i]);
+        }
+
+        return sum;
+
+
+    }
+}
+
+
+//gn, 
+// [0,1,0,2,1,0,1,3,2,1,2,1]
+
+// n = 12;
+// prefix = [0,1,1,2,2,2,2,3,3,3,3,3]
+// suffix = [3,3,3,3,3,3,3,3,2,2,2,1]
+
+
+// min =Math.min(prefix , suffix);
+
+// min = [0,1,1,2,2,2,2,3,2,2,2,1]
+
+// gn  = [0,1,0,2,1,0,1,3,2,1,2,1]
+
+// sub = [0,0,1,0,1,2,1,0,0,1,0,0]  ( subracte min and gn);
+
+// sum = 0+0+1+0+1+2+1+0+0+1+0+0 = 6  (add all the values in the sub;)
