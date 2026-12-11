@@ -1,6 +1,9 @@
 Longest Substring Without Repeating Characters
 
 
+Optimized Approach 
+
+
 class Solution {
     public int lengthOfLongestSubstring(String s) {
         HashSet<Character> set = new HashSet<>();
