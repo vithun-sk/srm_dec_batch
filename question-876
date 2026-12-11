@@ -1,0 +1,30 @@
+Middle of the Linked List 
+
+Brute Force
+
+        int count = 0;
+        ListNode st = head;
+
+        while (st != null) {
+            count++;
+            st = st.next;
+        }
+        st = head;
+        for (int i = 0; i < count / 2; i++) {
+            st = st.next;
+        }
+
+        return st;
+
+
+Optimized Approach 
+
+          ListNode slow = head;
+          ListNode fast = head;
+
+          while(fast != null && fast.next!=null){
+            slow = slow.next;
+            fast = fast.next.next;
+          }
+
+          return slow;
