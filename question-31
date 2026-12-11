@@ -1,0 +1,68 @@
+Next Permutations
+
+class Solution {
+    public void nextPermutation(int[] nums) {
+        //simple trick 
+
+        // Step 1: Start from the second-last index (n - 2).
+        // Move left while nums[i] >= nums[i + 1].
+        // Stop when nums[i] < nums[i + 1].
+        // This element is the pivot.
+
+        // Step 2: Start from the last index.
+        // Find the first element greater than the pivot.
+
+        // Step 3: Swap the pivot with that element.
+
+        // Step 4: Reverse all elements after the pivot.
+        // This gives us the next smallest possible permutation.
+
+        int n = nums.length;
+
+        int i = n - 2; // starting from the last before element
+        int pivot = -1;
+        
+        for (int st = i; st >= 0; st--) {
+            if (nums[st] < nums[st + 1]) {
+                pivot = st;
+                break;
+            }
+        }
+
+        if (pivot == -1) {
+            reverse(nums, 0, n - 1);
+            return;
+        }
+
+        int j = n - 1;
+        int pivot2 = -1;
+
+        for (int st = j; st >= 0; st--) {
+            if (nums[pivot] < nums[st]) {
+                pivot2 = st;
+                break;
+            }
+        }
+
+        int temp1 = nums[pivot]; // swap the 2 numbers
+        nums[pivot] = nums[pivot2];
+        nums[pivot2] = temp1;
+
+        reverse(nums, pivot + 1, n - 1);
+        return;
+
+    }
+
+    public int[] reverse(int[] nums, int revStart, int revEnd) {
+        while (revStart < revEnd) {
+            int temp2 = nums[revStart];
+            nums[revStart] = nums[revEnd];
+            nums[revEnd] = temp2;
+
+            revStart++;
+            revEnd--;
+        }
+
+        return nums;
+    }
+}
