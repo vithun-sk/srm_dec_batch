@@ -1,0 +1,37 @@
+Rotate String 
+
+
+Brute Force
+
+       if (s.length() != goal.length()) {
+            return false;
+        }
+
+        for (int i = 0; i < s.length(); i++) {
+            String cmp = "";
+            char last = s.charAt(s.length() - 1);
+            cmp += last;
+            for (int j = 0; j < s.length() - 1; j++) {
+                cmp += s.charAt(j);
+            }
+            if (cmp.equals(goal)) {
+                return true;
+            }
+            s = cmp;
+        }
+        return s.equals(goal);
+
+
+Optimized Approach
+
+       if(s.length() != goal.length()){
+        return false;
+       }
+
+       String cmp = s+s;
+
+       if(cmp.contains(goal)){
+        return true;
+       }
+
+       return false;
