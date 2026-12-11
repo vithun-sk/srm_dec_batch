@@ -1,0 +1,40 @@
+Container With Most Water
+
+Brute force
+
+        int maxArea = 0;
+
+        for(int i = 0 ; i < height.length ; i++){
+            int count = 1;
+            for(int j = i+1 ; j < height.length ; j++){
+              int currArea = Math.min(height[i] , height[j]) * count;
+              count++;
+              maxArea = Math.max(maxArea , currArea);
+            }
+        }
+
+        return maxArea;
+
+
+Optimized Approach
+
+
+        int i = 0 ;
+        int j = height.length - 1;
+        int maxArea = 0;
+
+        while(i<j){
+            if(height[i]<=height[j]){
+                int currArea = height[i] * (j-i);
+                maxArea = Math.max(maxArea , currArea);
+                i++;
+            }
+            else if(height[i]>height[j]){
+                int currArea = height[j] * (j-i);
+                maxArea = Math.max(maxArea , currArea);
+                j--;
+            }
+        }
+
+        return maxArea;
+
