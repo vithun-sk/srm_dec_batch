@@ -1,0 +1,47 @@
+Backspace String Compare
+
+
+//Brute Force
+
+class Solution {
+    public boolean backspaceCompare(String s, String t) {
+        Stack<Character> st1 = new Stack<>();
+
+        for(int i = 0 ; i < s.length() ; i++){
+            char ch = s.charAt(i);
+            if(ch == '#'){
+                st1.pop();
+            }else{
+                st1.push(ch);
+            }
+        }
+
+        String ans1 ="";
+        for(int j = 0 ; j < st1.size(); j++){
+            ans1 += st1.pop();
+        }
+
+
+        Stack<Character> st2 = new Stack<>();
+
+        for(int i = 0 ; i < t.length() ; i++){
+            char ch = t.charAt(i);
+            if(ch == '#'){
+                st2.pop();
+            }else{
+                st2.push(ch);
+            }
+        }
+
+        String ans2 ="";
+        for(int j = 0 ; j < st2.size(); j++){
+            ans2 += st2.pop();
+        }
+
+        if(ans1.equals(ans2)){
+            return true;
+        }
+
+        return false;
+    }
+}
