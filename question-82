@@ -1,0 +1,58 @@
+Remove the Duplicates from the Sorted List II
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+
+        ListNode dummy = new ListNode(-1);
+        dummy.next = head;
+        ListNode prev = dummy;
+        ListNode curr = head;
+        ListNode nex = head.next;
+
+        while (curr != null && nex != null) {
+            if (curr.val != nex.val) {
+                prev = prev.next;
+                curr = curr.next;
+                nex = nex.next;
+            } else {
+
+                while(nex != null && curr.val == nex.val){
+                    nex = nex.next;
+                }
+
+                prev.next = nex;
+                curr = nex;
+                nex = (curr == null) ? null : curr.next;
+            }
+        }
+
+        return dummy.next;
+
+    }
+}
+
+
+// Step 1: Create a dummy node before the head.
+
+// Step 2: Use three pointers: prev, curr, and nex.
+
+// Step 3: If curr and nex have different values, move all pointers forward.
+
+// Step 4: If their values are equal, skip all nodes with that duplicate value.
+
+// Step 5: Connect prev directly to nex, keeping prev unchanged.
+
+// Step 6: Return dummy.next as the updated linked list.
