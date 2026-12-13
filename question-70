@@ -1,0 +1,26 @@
+Climbing Stairs
+
+1) Using Recursion
+
+        if(n<=2){
+            return n;
+        }
+
+        return climbStairs(n-2) + climbStairs(n-1);
+
+2) Using Loop
+
+        if(n<=2){
+            return n;
+        }
+        int num1 = 1;
+        int num2 = 2;
+        int ans = 0;
+
+        for(int i = 3 ; i <= n ; i++){
+           ans = num1 + num2;
+           num1 = num2;
+           num2 = ans;
+        }
+
+        return ans;
