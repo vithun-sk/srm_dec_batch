@@ -1,0 +1,29 @@
+Powe(x ,n )
+
+
+class Solution {
+    public double myPow(double x, int n) {
+
+        return Math.pow(x ,n);
+
+    //    return power(x , n);
+
+    }
+
+    //using Recursion
+
+    // its perfect for small integers (both positive and negative values)
+
+    // public double power(double x , long n){
+    //      if (n == 0) {
+    //         return 1;
+    //     }
+    //     if (n == 1) {
+    //         return x;
+    //     }
+    //     if(n < 0){
+    //         return 1/ power(x , -(long)n);
+    //     }
+    //     return x * power(x, n - 1);
+    // }
+}
