@@ -1,0 +1,45 @@
+Evaluate Reverse  Polish Notation
+
+
+class Solution {
+    public int evalRPN(String[] tokens) {
+        Stack<Integer> st = new Stack<>();
+
+        for (int i = 0; i < tokens.length; i++) {
+            String ch = tokens[i];
+
+            if (ch.equals("+")) {
+                int a = st.pop();
+                int b = st.pop();
+
+                st.push(b + a);
+            } else if (ch.equals("-")) {
+                int a = st.pop();
+                int b = st.pop();
+
+                st.push(b - a);
+            } else if (ch.equals("*")) {
+                int a = st.pop();
+                int b = st.pop();
+
+                st.push(b * a);
+            } else if (ch.equals("/")){
+                int a = st.pop();
+                int b = st.pop();
+
+                st.push(b / a);
+            }
+            else{
+                int num = Integer.parseInt(ch);
+                st.push(num);
+            }
+        }
+
+        if(!st.isEmpty()){
+            return st.peek();
+        }
+
+        return -1;
+
+    }
+}
