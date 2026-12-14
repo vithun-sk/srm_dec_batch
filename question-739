@@ -1,0 +1,34 @@
+Daily Temperatures
+
+class Solution {
+    public int[] dailyTemperatures(int[] temperatures) {
+        int n = temperatures.length;
+        int[] ans = new int[n];
+        Stack<Integer> st = new Stack<>();
+
+        for(int i = n-1 ; i>= 0 ; i--){
+            int num = temperatures[i];
+
+            while(!st.isEmpty() && temperatures[st.peek()] <= num){
+               st.pop();
+            }
+           
+            if(!st.isEmpty()){
+                ans[i] = st.peek() - i;
+            }
+
+            
+            st.push(i);
+
+        }
+
+        return ans;
+
+        
+    }
+}
+
+// 1. Traverse from right to left.
+// 2. Remove indexes whose temperatures are less than or equal to the current temperature.
+// 3. If the stack is not empty, calculate st.peek() - i.
+// 4. Push the current index into the stack.
