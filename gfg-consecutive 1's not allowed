@@ -1,0 +1,16 @@
+Consecutive 1's not Allowed
+
+
+class Solution {
+    int countStrings(int n) {
+        if(n==1){
+            return 2;
+        }
+        if(n==2){
+            return 3;
+        }
+        
+        return countStrings(n-1) + countStrings(n-2);
+    
+    }
+}
