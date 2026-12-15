@@ -1,0 +1,65 @@
+Merge Intervals
+
+
+class Solution {
+    public int[][] merge(int[][] intervals) {
+
+        if(intervals.length == 1){
+            return intervals;
+        }
+
+       Arrays.sort(intervals , (a,b) -> a[0]-b[0]);
+
+       ArrayList<List<Integer>> li = new ArrayList<>();
+
+       li.add(new ArrayList<>(Arrays.asList(intervals[0][0] , intervals[0][1])));
+
+       for(int i = 1 ; i < intervals.length; i++){
+        int lastEle = li.size() - 1;
+        int num = li.get(lastEle).get(1);
+
+        if(num >= intervals[i][0]){
+             int max = Math.max(num , intervals[i][1]);
+
+            List<Integer> temp = new ArrayList<>();
+            temp.add(li.get(lastEle).get(0));
+            temp.add(max);
+
+            li.set(lastEle , temp);
+        }else{
+            List<Integer> temp = new ArrayList<>();
+            temp.add(intervals[i][0]);
+            temp.add(intervals[i][1]);
+            li.add(temp);
+        }
+       }
+
+
+       int[][] ans = new int[li.size()][2];
+
+       for(int i = 0 ; i < li.size() ; i++){
+         ans[i][0] = li.get(i).get(0);
+         ans[i][1] = li.get(i).get(1);
+         
+       }
+
+       return ans;
+        
+    }
+}
+
+
+// Step 1: Handle the edge case where only one interval is given.
+
+// Step 2: Sort all intervals based on their starting values.
+
+// Step 3: Create an ArrayList and add the first interval to it.
+
+// Step 4: Traverse the remaining intervals and get the ending value
+//         of the last merged interval.
+
+// Step 5: If the current interval overlaps with the last merged interval,
+//         update its ending value using Math.max().
+//         Otherwise, add the current interval as a new interval.
+
+// Step 6: Convert the ArrayList into a 2D array and return the result.
