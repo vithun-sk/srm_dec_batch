@@ -1,0 +1,31 @@
+Ways to Tile a Floor
+
+class Solution {
+    public int numberOfWays(int n) {
+      if(n==1){
+          return 1;
+      }
+      if(n==2){
+          return 2;
+      }
+       
+      return numberOfWays(n-1) + numberOfWays(n-2);
+    
+    // if(n<=2){
+    //     return n;
+    // }
+    
+    // int num1 = 1;
+    // int num2 = 2;
+    
+    // for(int i = 2 ; i < n ; i++){
+    //     int temp = num1 + num2;
+    //     num1 = num2;
+    //     num2 = temp;
+    // }
+    
+    
+    // return num2;
+       
+    }
+};
