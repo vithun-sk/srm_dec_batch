@@ -1,0 +1,37 @@
+Min Stack
+
+
+class MinStack {
+    Stack <Integer> st;
+    Stack <Integer> s;
+    
+
+    public MinStack() {
+        st = new Stack<>();
+        s = new Stack<>();
+    }
+    
+    public void push(int value) {
+        st.push(value);
+        if(s.isEmpty() || s.peek()>=value){
+            s.push(value);
+        } 
+    }
+    public void pop() {
+        int a = st.pop();
+        int b = s.peek();
+
+        if(a==b){
+            s.pop();
+        }
+
+    }
+    
+    public int top() {
+        return st.peek();
+    }
+    
+    public int getMin() {
+        return s.peek();
+    }
+}
