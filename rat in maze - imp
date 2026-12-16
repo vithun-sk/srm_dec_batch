@@ -1,0 +1,35 @@
+public class Main
+{
+	public static void main(String[] args) {
+	   int[][] maze = {
+	       {0,0,1,1} ,
+	       {1,1,0,0},
+	       {0,1,1,0},
+	       {0,0,0,0}
+	       
+	   };
+	       
+	   int stpes = 0;
+	       
+	 System.out.println( recursion(maze , maze.length , maze[0].length , 0 , 0));
+	   
+	   
+	}
+	
+	public static boolean recursion(int[][] maze , int n , int m , int row , int col){
+	    if( row >= n || col >= m || maze[row][col] == 1){
+	        return false;
+	    }
+	    
+	    if(row == n -1 || col == m - 1){
+	        return true;
+	    }
+	    
+	    // moving right/ down
+	    boolean right = recursion(maze , maze.length , maze[0].length , row , col+1 ); // right
+	    boolean down = recursion(maze , maze.length , maze[0].length , row+1, col ); // down
+	    
+	    return right || down;
+	    
+	}
+}
