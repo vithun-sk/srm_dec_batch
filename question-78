@@ -1,0 +1,37 @@
+Subsets
+
+
+class Solution {
+    public List<List<Integer>> subsets(int[] nums) {
+
+        // Step 1: Create a list to store all possible subsets.
+        List<List<Integer>> ans = new ArrayList<>();
+
+        // Step 2: Start recursion from index 0 with an empty subset.
+        recursion(nums, 0, ans, new ArrayList<Integer>());
+
+        return ans;
+    }
+
+    public void recursion(int[] nums, int ind,
+                          List<List<Integer>> ans,
+                          List<Integer> subList) {
+
+        // Step 3: Store a copy of the current subset in the answer.
+        ans.add(new ArrayList<>(subList));
+
+        // Step 4: Try adding each remaining element to the current subset.
+        for (int i = ind; i < nums.length; i++) {
+
+            // Add the current element.
+            subList.add(nums[i]);
+
+            // Recursively explore subsets starting from the next index.
+            recursion(nums, i + 1, ans, subList);
+
+            // Step 5: Backtrack by removing the last added element
+            // so that we can explore other possible subsets.
+            subList.remove(subList.size() - 1);
+        }
+    }
+}
