@@ -1,0 +1,75 @@
+Sliding Window Maximum
+
+
+// Brute Force 
+
+        if (k == 1) {
+            return nums;
+        }
+
+        int[] ans = new int[nums.length - k + 1];
+
+        for(int i = 0 ; i < nums.length-k+1 ; i++){
+            int max = nums[i];
+
+            for(int j = i+1 ; j < k+i ; j++){
+                max = Math.max(max , nums[j]);
+            }
+
+            ans[i] = max;
+        }
+
+        return ans;
+
+
+
+
+
+//Optimal Approach Using Deque
+
+class Solution {
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        if(k==1){
+            return nums;
+        }
+
+        int[] ans = new int[nums.length - k + 1];
+
+        Deque<Integer> dq = new ArrayDeque<>();
+
+        //In deque we will store the index instead of values 
+        // because when we store the index it is easy to check which element and all will remove after the each window
+
+        int ind = 0;
+
+        for(int i = 0 ; i < nums.length ; i++){
+
+
+            // we are checking whether the window size is correctly moving or not like if k= 3 until it 
+            //complete the i= 3 it wont change anything if the i=4 then it will delted that expired index and move to the next thing 
+            if(!dq.isEmpty() && dq.peekFirst() <= i-k){
+                dq.pollFirst();
+            }
+            
+
+            // so basically the deque will contain only the maximum value of corresponding 
+            // range if the max value is not in the corresponnding range it will remove the value using the previous condition
+            
+            while(!dq.isEmpty() && nums[dq.peekLast()] < nums[i]){
+                dq.pollLast();
+            }
+
+            dq.offerLast(i);
+
+            // after every cycle (k) it will update the ans array 
+
+            if( i >= k -1 ){
+                ans[ind] = nums[dq.peekFirst()];
+                ind++;
+            }
+        }
+
+        return ans;
+
+    }
+}
