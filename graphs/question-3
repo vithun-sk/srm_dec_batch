@@ -1,0 +1,46 @@
+Find the Degree of Every Node
+Easy - Custom
+
+
+Problem Statement:
+
+You are given an undirected graph containing V vertices and an array of edges.
+Your task is to calculate the degree of every vertex.
+
+Return an integer array where ans[i] represents the degree of vertex i.
+
+
+   import java.util.*;
+   public class Main
+   {
+   	public static void main(String[] args) {
+   		int[][] edges ={{0,1}, {0,2},{1,2},{1,3}, {3,4}};
+   		int v = 5;
+   		int[] ans = new int[v];
+   		
+   		solution(edges , v , ans );
+   		
+   		System.out.print(Arrays.toString(ans));
+   	}
+   	
+   	public static void solution(int[][] edges , int v , int[] ans){
+   	     List<List<Integer>> li = new ArrayList<>();
+   	      
+   	     for(int i = 0 ; i < v ; i++){
+   	         li.add(new ArrayList<>());
+   	     }
+   	     
+   	     for(int i = 0 ; i < edges.length ; i++){
+   	         int st = edges[i][0];
+   	         int des = edges[i][1];
+   	         
+   	         li.get(st).add(des);
+   	         li.get(des).add(st);
+   	         
+   	     }
+   	     
+   	     for(int i = 0 ; i < ans.length ; i++){
+   	        ans[i] = li.get(i).size();
+   	     }
+   	}
+   }
