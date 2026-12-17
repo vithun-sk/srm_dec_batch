@@ -1,0 +1,25 @@
+Maximum Depth of the Binary Tree
+
+class Solution {
+    int depth = 0;
+    public int maxDepth(TreeNode root) {
+       
+        int currDep = 1;
+        findDepth(root, currDep);
+
+        return depth;
+    }
+
+    public void findDepth(TreeNode root , int currDep){
+
+        if(root == null){
+            return;
+        }
+
+        depth = Math.max(depth , currDep);
+
+        findDepth(root.left  , currDep + 1);
+        findDepth(root.right  , currDep + 1);
+
+    }
+}
