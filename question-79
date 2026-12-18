@@ -1,0 +1,47 @@
+Word Search
+
+class Solution {
+    public boolean exist(char[][] board, String word) {
+        int n = board.length;
+        int m = board[0].length;
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < m; j++) {
+                if (board[i][j] == word.charAt(0)) {
+                    if (dfs(board, i, j, 0, word)) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public boolean dfs(char[][] board, int r, int c, int ind, String word) {
+        if (r < 0 || c < 0 || r >= board.length || c >= board[0].length) {
+            return false;
+        }
+
+        if (board[r][c] == '#' || board[r][c] != word.charAt(ind)) {
+            return false;
+        }
+
+        if (ind == word.length() - 1) {
+            return true;
+        }
+
+        char temp = board[r][c];
+        board[r][c] = '#';
+
+        boolean ans = dfs(board, r + 1, c, ind + 1 , word) 
+                   || dfs(board, r - 1, c, ind + 1 , word) 
+                   || dfs(board, r, c + 1, ind + 1 , word)
+                   || dfs(board, r, c - 1, ind + 1 , word);
+
+        board[r][c] = temp;
+
+        return ans;
+
+    }
+}
