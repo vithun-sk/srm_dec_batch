@@ -1,0 +1,29 @@
+Flood Fill
+
+class Solution {
+    public int[][] floodFill(int[][] image, int sr, int sc, int color) {
+
+        int node = image[sr][sc];
+
+        if (node == color) {
+            return image;
+        }
+        solution(node, image, color, sr, sc);
+        return image;
+    }
+
+    public void solution(int node, int[][] image, int color, int r, int c) {
+        if (r < 0 || c < 0 || c >= image[0].length || r >= image.length) {
+            return;
+        }
+        if (image[r][c] != node) {
+            return;
+        }
+        image[r][c] = color;
+
+        solution(node, image, color, r + 1, c);
+        solution(node, image, color, r - 1, c);
+        solution(node, image, color, r, c + 1);
+        solution(node, image, color, r, c - 1);
+    }
+}
