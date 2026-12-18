@@ -1,0 +1,65 @@
+Count Connected Components
+Medium  - Custom
+
+Problem Statement:
+
+You are given an undirected graph with V vertices and an array of edges.
+Your task is to find the total number of connected components in the graph.
+A connected component is a group of vertices where every vertex is reachable from every other vertex in that group.
+
+Return the total number of connected components.
+
+
+
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+		int[][] edges ={{0,1},{1,2},{3,4},{5,6}};
+		int v = 7;
+		int ans = 0;
+		
+	    System.out.print(solution(edges , v ));
+		
+	}
+	
+	public static int solution(int[][] edges , int v){
+	     List<List<Integer>> li = new ArrayList<>();
+	      
+	     for(int i = 0 ; i < v ; i++){
+	         li.add(new ArrayList<>());
+	     }
+	     
+	     for(int i = 0 ; i < edges.length ; i++){
+	         int st = edges[i][0];
+	         int des = edges[i][1];
+	         
+	         li.get(st).add(des);
+	         li.get(des).add(st);
+	         
+	     }
+	     boolean[] visited = new boolean[v];
+	     int count = 0;
+	     
+	     for(int i = 0 ; i < v ; i++){
+	        if(!visited[i]){
+	            count ++;
+	            dfs(i , li , visited);
+	        }
+	     }
+	     
+	    return count;
+	}
+	
+	public static void dfs(int node , List<List<Integer>> li , boolean[] visited){
+	    visited[node] = true;
+	    for(int i = 0 ; i < li.get(node).size() ; i++){
+	        if(!visited[li.get(node).get(i)]){
+	            dfs( li.get(node).get(i) , li , visited);
+	        }
+	    }
+	}
+}
+
+
