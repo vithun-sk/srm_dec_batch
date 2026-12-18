@@ -1,0 +1,76 @@
+Find if Path exists in Graph
+
+
+class Solution {
+    public boolean validPath(int n, int[][] edges, int source, int destination) {
+
+        boolean[] visited = new boolean[n];
+
+        // Convert to adjacency List
+        ArrayList<ArrayList<Integer>> li = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            li.add(new ArrayList<>());
+        }
+
+        for (int j = 0; j < edges.length; j++) {
+            int st = edges[j][0];
+            int end = edges[j][1];
+
+            li.get(st).add(end);
+            li.get(end).add(st);
+        }
+
+        // return dfs(li, visited, source, destination);
+        return bfs(li, visited, source, destination);
+    }
+
+    // Using DFS
+
+    // public boolean dfs(ArrayList<ArrayList<Integer>> li, boolean[] visited, int stNode, int desNode) {
+
+    //     if (stNode == desNode) {
+    //         return true;
+    //     }
+
+    //     visited[stNode] = true;
+
+    //     for (int i = 0; i < li.get(stNode).size(); i++) {
+    //         int num = li.get(stNode).get(i);
+
+    //         if (!visited[num]) {
+    //             if (dfs(li, visited, num, desNode)) {
+    //                 return true;
+    //             }
+    //         }
+    //     }
+
+    //     return false;
+
+    // }
+
+    // Using BFS(level by level)
+
+        public boolean bfs(ArrayList<ArrayList<Integer>> li, boolean[] visited, int stNode, int desNode){
+            visited[stNode] = true;
+            Queue<Integer> q = new LinkedList<>();
+            q.offer(stNode);
+
+            while(!q.isEmpty()){
+                int num = q.poll();
+
+    // checking wheather the destination is reached or not so that i can return true 
+                if(num == desNode){
+                    return true;
+                }
+                for(int i = 0 ; i < li.get(num).size() ; i++){
+                    int a = li.get(num).get(i);
+                    if(!visited[a]){
+                        visited[a] = true;
+                        q.offer(a);
+                    }
+                }
+            }
+
+            return false;
+        }
+}
