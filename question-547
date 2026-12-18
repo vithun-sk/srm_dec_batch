@@ -1,0 +1,29 @@
+Number od Provinces
+
+class Solution {
+    public int findCircleNum(int[][] isConnected) {
+        int count = 0;
+        boolean[] visited = new boolean[isConnected.length];
+
+        for(int i = 0 ; i < isConnected.length ; i++){
+            if(!visited[i]){
+                count++;
+                dfs(i , visited , isConnected);
+            }
+        }
+        return count;
+    }
+
+
+    public void dfs(int node , boolean[] visited , int[][] isConnected){
+        visited[node] = true;
+        for(int i = 0 ; i < isConnected[node].length ; i++){
+            int num = isConnected[node][i];
+            if(num == 1){
+                if(!visited[i]){
+                   dfs(i , visited , isConnected);
+                }
+            }
+        }
+    }
+}
