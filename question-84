@@ -1,0 +1,52 @@
+Largest Rectangle in Histogram
+
+
+class Solution {
+    public int largestRectangleArea(int[] heights) {
+        int n = heights.length;
+        Stack<Integer> st = new Stack<>();
+        
+        //calculate the left minimum
+        int[] leftSmall = new int[n];
+        for(int i = 0 ; i < n ; i++){
+            while(!st.isEmpty() && heights[st.peek()] >= heights[i]){
+                st.pop();
+            }
+            leftSmall[i] = st.isEmpty() ? -1 : st.peek();
+            st.push(i);
+        }
+
+        st.clear();//empty the stack and using the same stack again
+
+        //calculate the right minimum
+        int[] rightSmall = new int[n];
+        for(int i = n-1 ; i >= 0 ; i--){
+            while(!st.isEmpty() && heights[st.peek()] >= heights[i]){
+                st.pop();
+            }
+            rightSmall[i] = st.isEmpty() ? n : st.peek();
+            st.push(i);
+        }
+
+
+        int maxArea = 0;
+        // calculating the area
+        for(int i = 0 ; i < n ; i++){
+            int wid = rightSmall[i] - leftSmall[i] - 1;
+
+            int area = wid * heights[i];
+            maxArea = Math.max(maxArea , area);
+        }
+
+        return maxArea;
+
+
+        
+    }
+}
+
+//find the smaller number before the element and store the index of the number in left array (if not use -1)
+//find the smaller number after the element and store the index of the number in right array (if not use size of the array 'n')
+
+//using (right - left - 1) formula calculate the width 
+// mutiply the width with the current height and find the maxArea
