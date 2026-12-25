@@ -1,0 +1,46 @@
+Insert Delete GetRandom O(1)
+
+class RandomizedSet {
+
+    List <Integer> li;
+    HashMap<Integer , Integer > mp;
+    Random rand;
+
+    public RandomizedSet() {
+        li = new ArrayList<>();
+        mp = new HashMap<>();
+        rand = new Random();
+    }
+    
+    public boolean insert(int val) {
+        if(mp.containsKey(val)){
+            return false;
+        }
+        li.add(val);
+        mp.put(val , li.size()-1);
+        return true;
+    }
+    
+    public boolean remove(int val) {
+        if(!mp.containsKey(val)){
+            return false;
+        }
+        int ind = mp.get(val);
+        int last = li.get(li.size() - 1);
+
+        li.set(ind , last);
+        mp.put(last , ind);
+
+
+        li.remove(li.size() - 1);
+        mp.remove(val);
+        return true;
+    }
+    
+    public int getRandom() {
+        return li.get(rand.nextInt(li.size()));
+    }
+}
+
+
+//  we can use only list also but the time complexity is O(n) for checking wheather the element conatins or not .
