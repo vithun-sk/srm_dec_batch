@@ -1,0 +1,136 @@
+Text Justification
+
+class Solution {
+    public List<String> fullJustify(String[] words, int maxWidth) {
+        int st = 0; // starting (it will change after each line )
+        List<String> ans = new ArrayList<>(); // contains the all the lines 
+
+        while (st < words.length) {
+            int j = st; // it will start from first and go to the next until the condition is true 
+
+            int len = 0; // it will store the entire lines length(all the characters and spaces)
+
+            // j < words.length = checking this because if we reaches the end means it will stop 
+
+            //len + words[j].length() it will check the current words lenght and all the lengths that we are calculated 
+
+            // (j -st) = this condition is used to find the no of words that we have been stored 
+            // we are using it here because the gap between the words is minimum '1' so we need to calculate the gap also 
+
+            // so that we can check previous word len + current word len + no of words(if 2 words means it will add spaces) and checking it with the maxWidth condition
+
+            while (j < words.length && len + words[j].length() + (j -st) <= maxWidth) {
+                len += words[j].length(); // it will add the length with previous length
+                j++; // increment to next word
+            }
+            int word = j - st; // starting to ending words count like it will count the no of words i starts from the starting word of the line
+
+            int gap = word - 1; // if 3 words are there means we need 2 gaps only thats why we are using -1 here
+
+            int rem = maxWidth - len; // calculating the remaining spaces we have so that we can able to calculate the spaces between words
+
+            StringBuilder line = new StringBuilder(); // it will store the every line in it
+
+            if (j == words.length || gap == 0) { // this if is for the last line and to deal with one words(one word in a single line means gap = 0) so we will use this to calculate that
+
+                for (int i = st; i < j; i++) {
+                    //in last line adding every words and only one spaces if extra spaced are  there means it will add that in last (left justified)
+                    line.append(words[i]);
+                    if(i < j - 1){
+                        line.append(" ");
+                    }
+                }
+                // here it will handle the extra spaces 
+                int tot = len + gap;
+                int rem_last = maxWidth - tot;
+                while(rem_last!=0){
+                    line.append(" ");
+                    rem_last--;
+                }
+            } else {
+                //in this contidition it will handle the other lines
+                int pergap = rem / gap; // calculate the spaces evenly between the words 
+                int extra = rem % gap; // calculate the extra spaces 
+
+                for (int i = st; i < j; i++) {
+                    line.append(words[i]); // add the word
+                    if (i < j - 1) { // checking if the word is last word or not
+
+                        int space = pergap;
+
+                        // all the extra spaces will be added from left to right each space + 1;
+                        
+                        if(i-st < extra){//  it will add every extra until it completely 
+                            space++;
+                        }
+                        for (int s = 0; s < space; s++) {
+                            line.append(" "); //adding space between the words 
+                        }
+                    }
+                }
+
+            }
+
+            ans.add(line.toString()); // add the string to the list
+            st = j; // pointing the remaining words in the array as the starting 
+        }
+
+        return ans; // return ans 
+    }
+}
+
+
+
+
+
+
+
+
+
+
+**Approach: Greedy + StringBuilder**
+
+**Idea:**
+
+The main idea is to place as many words as possible in each line without exceeding `maxWidth`. After selecting the words, we calculate the remaining spaces and distribute them according to the problem's rules.
+
+**How the solution works:**
+
+1. Start with `st` as the starting index of the current line and use `j` to find how many words can fit in that line.
+
+2. While selecting words, check:
+   `len + words[j].length() + (j - st) <= maxWidth`
+
+   Here, `len` stores the total length of the selected words, and `(j - st)` calculates the minimum spaces needed between the words.
+
+3. Once the words are selected:
+   - `word = j - st` gives the number of words.
+   - `gap = word - 1` gives the number of spaces between words.
+   - `rem = maxWidth - len` gives the total available spaces.
+
+4. **Last line or single-word line:**
+   - Add the words with only one space between them.
+   - Add all remaining spaces to the right.
+   - This is called left justification.
+
+5. **Normal lines:**
+   - Calculate `pergap = rem / gap` to distribute spaces equally.
+   - Calculate `extra = rem % gap` to find the leftover spaces.
+   - Give the extra spaces to the leftmost gaps first.
+
+6. Add the completed line to the answer and update `st = j` to start processing the remaining words.
+
+**Important conditions:**
+
+- `j == words.length` means we have reached the last line.
+- `gap == 0` means there is only one word, so division by zero must be avoided.
+- `(i - st) < extra` ensures that additional spaces are distributed from left to right.
+
+**Complexity Analysis:**
+
+- Time Complexity: O(N × W), where N is the number of words and W is `maxWidth` (upper bound).
+- Auxiliary Space: O(W) for constructing one line, excluding the output list.
+
+**Key takeaway:**
+
+First select the maximum number of words that can fit in a line using Greedy. Then calculate and distribute spaces using division and modulo. The last line and single-word lines are handled separately.
